@@ -1,0 +1,113 @@
+﻿[22:06:58] STEP 1: project skeleton
+[22:06:59]   data, docking, figures, prep, pymol, scripts
+[22:06:59] STEP 2: move structure file into project
+[22:06:59]   moved -> D:\cp-task1\data\4EY7.pdb
+[22:06:59]   4EY7.pdb = 776 KB
+[22:06:59] STEP 3: copy scripts
+[22:06:59]   prep\split.pml, scripts\make_box.py
+[22:06:59] STEP 4: run pymol split
+[22:07:00]   UnicodeDecodeError: 'gbk' codec can't decode byte 0xae in position 95: illegal multibyte sequence
+[22:07:00] STEP 5: verify outputs
+[22:07:00]   MISSING: D:\cp-task1\prep\ligand.pdb
+[22:07:00]   MISSING: D:\cp-task1\prep\receptor.pdb
+[22:07:00] STEP 6: compute docking box
+[22:07:00] DONE
+[22:07:13] STEP 1: project skeleton
+[22:07:13]   data, docking, figures, prep, pymol, scripts
+[22:07:13] STEP 2: move structure file into project
+[22:07:13]   already in project
+[22:07:13]   4EY7.pdb = 776 KB
+[22:07:13] STEP 3: copy scripts
+[22:07:13]   prep\split.pml, scripts\make_box.py
+[22:07:13] STEP 4: run pymol split
+[22:07:14]   HEADER    HYDROLASE/HYDROLASE INHIBITOR           01-MAY-12   4EY7
+[22:07:14]   TITLE     CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE IN COMPLEX
+[22:07:14]   TITLE    2 WITH DONEPEZIL
+[22:07:14]   COMPND    MOL_ID: 1;
+[22:07:14]   COMPND   2 MOLECULE: ACETYLCHOLINESTERASE;
+[22:07:14]   COMPND   3 CHAIN: A, B;
+[22:07:14]   COMPND   4 FRAGMENT: UNP RESIDUES 33-574;
+[22:07:14]   COMPND   5 SYNONYM: ACHE;
+[22:07:14]   COMPND   6 EC: 3.1.1.7;
+[22:07:14]   COMPND   7 ENGINEERED: YES
+[22:07:14]    ObjectMolecule: Read secondary structure assignments.
+[22:07:14]    ObjectMolecule: Read crystal symmetry information.
+[22:07:14]    CmdLoad: "" loaded as "raw".
+[22:07:14]    Remove: eliminated 4568 atoms in model "raw".
+[22:07:14]    Remove: eliminated 289 atoms in model "raw".
+[22:07:14]    Remove: eliminated 8 atoms in model "raw".
+[22:07:14]    Selector: selection "lig" defined with 28 atoms.
+[22:07:14]    Selector: selection "prot" defined with 4169 atoms.
+[22:07:14]   PyMOL>load data/4EY7.pdb, raw
+[22:07:14]   PyMOL>remove not chain A
+[22:07:14]   PyMOL>remove solvent
+[22:07:14]   PyMOL>remove resn NAG+EDO+NO3
+[22:07:14]   PyMOL>select lig,  resn E20
+[22:07:14]   PyMOL>select prot, polymer
+[22:07:14]   PyMOL>save prep/ligand.pdb,   lig
+[22:07:14]    Save: wrote "prep/ligand.pdb".
+[22:07:14]   PyMOL>save prep/receptor.pdb, prot
+[22:07:14]    Save: wrote "prep/receptor.pdb".
+[22:07:14]   PyMOL>python
+[22:07:14]   PyMOL>from pymol import cmd
+[22:07:14]       1:from pymol import cmd
+[22:07:14]   PyMOL>print("[split] ligand atoms   =", cmd.count_atoms("lig"))
+[22:07:14]       2:print("[split] ligand atoms   =", cmd.count_atoms("lig"))
+[22:07:14]   PyMOL>print("[split] receptor atoms =", cmd.count_atoms("prot"))
+[22:07:14]       3:print("[split] receptor atoms =", cmd.count_atoms("prot"))
+[22:07:14]   PyMOL>print("[split] ligand resn    =", cmd.get_object_list("lig"))
+[22:07:14]       4:print("[split] ligand resn    =", cmd.get_object_list("lig"))
+[22:07:14]   PyMOL>python end
+[22:07:14]   PyMOL>python end
+[22:07:14]   [split] ligand atoms   = 28
+[22:07:14]   [split] receptor atoms = 4169
+[22:07:14]   [split] ligand resn    = ['raw']
+[22:07:14] STEP 5: verify outputs
+[22:07:14]   ligand.pdb = 2.9 KB
+[22:07:14]   receptor.pdb = 329.9 KB
+[22:07:15]   receptor: ATOM=4169  HETATM=0
+[22:07:15]   receptor 閲屾畫鐣?HOH/NAG/EDO/NO3/E20 琛屾暟 = 0
+[22:07:15]   receptor chains = A
+[22:07:15]   ligand: atoms=28  resn=E20
+[22:07:15] STEP 6: compute docking box
+[22:07:15]   # ligand heavy atoms = 28
+[22:07:15]   # spans (A) = 13.34 5.28 10.36
+[22:07:15]   center_x = -14.108
+[22:07:15]   center_y = -43.833
+[22:07:15]   center_z = 27.670
+[22:07:15]   size_x = 22.0
+[22:07:15]   size_y = 22.0
+[22:07:15]   size_z = 22.0
+[22:07:15]   saved docking\box.txt
+[22:07:15] DONE
+[22:16:49] ========== re-run split with altLoc cleanup ==========
+[22:16:50]   Remove: eliminated 4568 atoms in model "raw".
+[22:16:50]   Remove: eliminated 289 atoms in model "raw".
+[22:16:50]   Remove: eliminated 8 atoms in model "raw".
+[22:16:50]   Remove: eliminated 39 atoms in model "raw".
+[22:16:50]   Selector: selection "lig" defined with 28 atoms.
+[22:16:50]   Selector: selection "prot" defined with 4130 atoms.
+[22:16:50]   Save: wrote "prep/ligand.pdb".
+[22:16:50]   Save: wrote "prep/receptor.pdb".
+[22:16:50]   PyMOL>print("[split] ligand atoms   =", cmd.count_atoms("lig"))
+[22:16:50]   2:print("[split] ligand atoms   =", cmd.count_atoms("lig"))
+[22:16:50]   PyMOL>print("[split] receptor atoms =", cmd.count_atoms("prot"))
+[22:16:50]   3:print("[split] receptor atoms =", cmd.count_atoms("prot"))
+[22:16:50]   PyMOL>print("[split] ligand resn    =", cmd.get_object_list("lig"))
+[22:16:50]   4:print("[split] ligand resn    =", cmd.get_object_list("lig"))
+[22:16:50]   [split] ligand atoms   = 28
+[22:16:50]   [split] receptor atoms = 4130
+[22:16:50]   [split] ligand resn    = ['raw']
+[22:16:50] ========== verify ==========
+[22:16:51]   receptor atoms = 4130   duplicate groups = 0   chains = A
+[22:16:51]   ligand   atoms = 28   duplicate groups = 0   resn = E20
+[22:16:51] ========== rebuild box ==========
+[22:16:51]   # ligand heavy atoms = 28
+[22:16:51]   # spans (A) = 13.34 5.28 10.36
+[22:16:51]   center_x = -14.108
+[22:16:51]   center_y = -43.833
+[22:16:51]   center_z = 27.670
+[22:16:51]   size_x = 22.0
+[22:16:51]   size_y = 22.0
+[22:16:51]   size_z = 22.0
+[22:16:51] DONE
