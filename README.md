@@ -13,9 +13,9 @@ step1:获取晶体结构：从 RCSB 下载 4EY7 （人乙酰胆碱酯酶与多�
 
 step2:拆分与清洗（PyMOL）：运行 split.pml，按四条规则处理：只保留A链；删除全部结晶水；删除 NAG、EDO、NO3等添加剂；选择4A构象（ 4EY7 中 Gln54、Glu313、His381、Arg525 存在整残基双构象，经抽样用相同 seed 与其他参数运行 4B 构象 vina 检测后发现其与 4A 构象 RMSD 差值小于算法分辨率，故无影响）。out：配体 ligand.pdb 共 28 个重原子；受体 receptor.pdb 共 4130 个原子
 
-step3:受体准备（Open Babel）：将 receptor.pdb 转为 receptor.pdbqt，使用三个参数：-xr 表示刚性受体；-p 7.4 表示按生理pH加氢并赋形式电荷；--partialcharge gasteiger 表示计算 Gasteiger 部分电荷（由于vina未用到局部电荷因此未调整该参数）
+step3:受体准备（Open Babel）：将 receptor.pdb 转为 receptor.pdbqt，使用两个参数：-xr 表示刚性受体；-p 7.4 表示按生理pH加氢并赋形式电荷；受体与配体 PDBQT 均未添加部分电荷。Vina 的 --scoring vina 经验打分函数不含静电项，不影响对接结果，因此未启用 --partialcharge
 
-step4:配体准备（Open Babel）：将 ligand.pdb 转为 ligand.pdbqt，仅使用 -p 7.4，未调节 -h （-h只补氢、不赋形式电荷，RDKit 随后会报氮原子价态错误）。out：58个原子（含氢）、形式电荷+1（哌啶氮）、可旋转键数6。
+step4:配体准备（Open Babel）：将 ligand.pdb 转为 ligand.pdbqt，仅使用 -p 7.4，未调节 -h （-h只补氢、不赋形式电荷，RDKit 随后会报氮原子价态错误）。out：58个原子（含氢）、形式电荷+1（哌啶氮）、可旋转键数6
 
 step5:确定对接盒：运行 make_box.py，以配体几何为基准：配体跨度 13.34 × 5.28 × 10.36 Å，取 22 × 22 × 22 Å 的立方盒，中心为 (−14.108, −43.833, 27.670)。参数写入 box.txt
 
