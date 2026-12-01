@@ -18,13 +18,13 @@ step4:配体准备（Open Babel）：将 ligand.pdb 转为 ligand.pdbqt，仅使
 
 step5:确定对接盒：运行 make_box.py，以配体几何为基准：配体跨度 13.34 × 5.28 × 10.36 Å，取 22 × 22 × 22 Å 的立方盒，中心为 (−14.108, −43.833, 27.670)。参数写入 box.txt
 
-step6:运行 Vina：以 box.txt 为配置文件，指定受体 receptor.pdbqt、配体 ligand.pdbqt、输出 out.pdbqt；打分函数用 vina，搜索强度 exhaustiveness 8，输出 9 个构象（num_modes 9），构象间能量差上限 3 kcal/mol（energy_range 3），随机种子固定为 42 以保证可复现
+step6:运行 Vina：以 box.txt 为配置文件，指定受体 receptor.pdbqt、配体 ligand.pdbqt、输出 out.pdbqt；打分函数用 vina，搜索强度 exhaustiveness 8，输出 9 个构象（num_modes 9），构象间能量差上限 3 kcal/mol（energy_range 3），随机种子固定为 42 以保证可复现（Vina 的控制台表格最多列出 num_modes 个候选，但只把与最优构象能量差在 energy_range 以内的构象写入输出文件。第 9 个候选为 −8.569 kcal/mol，超出 3 kcal/mol 窗口，故 out.pdbqt 含 8 个 MODEL，而控制台列出 9 行）
 
 step7:读取结果：共得到 9 个构象，最优打分 −12.142 kcal/mol（第1个构象），另存为 pose1.pdb 供后续计算与出图
 
 step8:验证 RMSD：运行 rmsd_rdkit.py。多奈哌齐具有 2×2 共 4 种对称等价原子映射，四种映射分别给出 0.991、0.390、1.337、0.979 Å；取最小值，即 0.390 Å（分子对称性校正）。若按原子名直接比对则为 0.991 Å；阈值 2 Å，本结果远优于阈值
 
-step9:出图（PyMOL）：三个场景脚本分别对应三张图，统一渲染设置为：白色背景、ray_trace_mode 0（无描边）、antialias 2、保留柔性阴影、specular 0.20、关闭景深、视场角分别调节。figure 1 为全蛋白模型（螺旋砖红、β 折叠芥黄、loop 灰绿三种低饱和色）加紫色配体；figure 2 为晶体构象（青色）与对接构象（橙色、40% 半透明）叠合，仅显示两个配体；figure 3 为口袋特写，只保留Trp286、Trp86、Tyr337、Phe295、Phe338五个残基与一条氢键虚线
+step9:出图（PyMOL）：三个场景脚本分别对应三张图，统一渲染设置为：白色背景、ray_trace_mode 0（无描边）、antialias 2、保留柔性阴影、specular 0.20、关闭景深、视场角分别调节。figure 1 为全蛋白模型（螺旋砖红、β 折叠芥黄、loop 灰绿三种低饱和色）加紫色配体；figure 2 为晶体构象（青色）与对接构象（橙色、40% 半透明）叠合，仅显示两个配体；figure 3 为口袋特写，只保留Trp286、Trp86、Tyr337、Phe295、Phe338五个残基（figure 3 标注的是各作用类型的代表残基，而非 4 Å 内接触对最多的残基，Tyr341 与茚酮苯环为边对面接触，与 Trp286 的平行 π–π 同属芳香作用，为避免在 additional_figure 中重复标注未单独列出；Phe338 位于峡谷底部疏水凹槽并与羰基形成弱疏水作用，故入选）与一条氢键虚线
 
 step10:标注与导出：在Inkscape中添加残基标签、作用线（氢键）、颜色图例与RMSD数值，导出PNG
  
