@@ -10,7 +10,7 @@ iGEM dry lab task1 4EY7
 
 step1:获取晶体结构：从 RCSB 下载 4EY7 （人乙酰胆碱酯酶与多奈哌齐复合物，X射线衍射，分辨率 2.35 Å）
 
-step2:拆分与清洗（PyMOL）：运行 split.pml，按四条规则处理：只保留A链；删除全部结晶水；删除 NAG、EDO、NO3等添加剂；选择4A构象（ 4EY7 中 Gln54、Glu313、His381、Arg525 存在整残基双构象，经抽样用相同 seed 与其他参数运行 4B 构象 vina 检测，得 −12.104 kcal/mol、RMSD 0.384 Å，与 4A 的 −12.142 kcal/mol、0.390 Å 差值远小于 2 Å 阈值，故无影响）。out：配体 ligand.pdb 共 28 个重原子；受体 receptor.pdb 共 4130 个原子
+step2:拆分与清洗（PyMOL）：运行 split.pml，按四条规则处理：只保留A链；删除全部结晶水；删除 NAG、EDO、NO3等添加剂；选择4A构象（ 4EY7 中 Gln54、Glu313、His381、Arg525 存在整残基双构象，经抽样用相同 seed 与其他参数运行 4B 构象 vina 检测，得 −12.104 kcal/mol、RMSD 0.384 Å，与 4A 的 −12.142 kcal/mol、0.390 Å 差值远小于 2 Å 阈值，故无影响，见extra部分）。out：配体 ligand.pdb 共 28 个重原子；受体 receptor.pdb 共 4130 个原子
 
 step3:受体准备（Open Babel）：将 receptor.pdb 转为 receptor.pdbqt，使用两个参数：-xr 表示刚性受体；-p 7.4 表示按生理pH加氢并赋形式电荷；因 obabel -p 7.4 会把 ARG 胍基过度质子化为 +2（38 个 ARG 共多出 38 个极性氢，883 vs 845），故随后运行 fix_arg_h.py 删除多余氢，再用 obabel -xr（不加 -p）转成 PDBQT，输出 4973 个原子；受体与配体 PDBQT 均未添加部分电荷，Vina 的 --scoring vina 经验打分函数不含静电项，不影响对接结果，因此未启用 --partialcharge
 
