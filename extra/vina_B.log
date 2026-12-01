@@ -18,8 +18,8 @@ AutoDock Vina v1.2.5
 #################################################################
 
 Scoring function : vina
-Rigid receptor: C:\Users\21374\Desktop\CP-dry lab test\????????\extra\altlocB\receptor_B.pdbqt
-Ligand: C:\Users\21374\Desktop\CP-dry lab test\????????\docking\ligand.pdbqt
+Rigid receptor: extra\altlocB\receptor_B.pdbqt
+Ligand: docking\ligand.pdbqt
 Grid center: X -14.108 Y -43.833 Z 27.67
 Grid size  : X 22 Y 22 Z 22
 Grid space : 0.375

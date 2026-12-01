@@ -1,4 +1,4 @@
-REMARK  Name = receptorB_H_fixed.pdb
+REMARK  Name = receptorB.pdb
 REMARK                            x       y       z     vdW  Elec       q    Type
 REMARK                         _______ _______ _______ _____ _____    ______ ____
 ATOM      1  N   GLU A   4       2.514 -35.401  69.696  1.00  0.00    +0.000 N 
