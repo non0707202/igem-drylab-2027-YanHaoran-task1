@@ -1,0 +1,47 @@
+altLoc B control run / altLoc B 对照计算
+=========================================
+
+目的 / Purpose
+--------------
+4EY7 的 A 链中有 4 个残基（Gln54、Glu313、His381、Arg525）存在整残基双构象。
+主结果使用 altLoc A；本文件记录改用 altLoc B 后的对照结果，用于说明该选择不影响结论。
+
+The A chain of 4EY7 contains four residues (Gln54, Glu313, His381, Arg525) modelled in
+two alternative conformations. The main results use altLoc A; this file records the same
+calculation repeated with altLoc B, showing that the choice does not change the conclusion.
+
+设置 / Setup
+------------
+受体 / receptor : 4EY7 A 链，保留 altLoc B，去水、去 NAG/EDO/NO3
+配体 / ligand   : docking/ligand.pdbqt（与主结果同一文件）
+盒子 / box      : center (-14.108, -43.833, 27.670), size 22 x 22 x 22 A
+Vina            : scoring=vina, exhaustiveness=8, num_modes=9, energy_range=3, seed=42
+受体准备 / prep : obabel -p 7.4  ->  prep/fix_arg_h.py  ->  obabel -xr
+                  （不含部分电荷，与 altLoc A 完全相同的三步流程）
+
+结果 / Results
+--------------
+Vina 最优打分 / best affinity : -12.104 kcal/mol
+构象数 / poses                : 9
+
+RMSD（重原子、对称校正、不叠合）
+RMSD (heavy atom, symmetry corrected, no superposition)
+    4 个等价映射 / four equivalent mappings : 0.988 / 0.384 / 1.337 / 0.979 A
+    最小（上报值）/ minimum (reported)      : 0.384 A
+
+与 altLoc A 主结果的比较 / Comparison with the altLoc A main run
+---------------------------------------------------------------
+                    altLoc A        altLoc B
+best affinity       -12.142         -12.104     kcal/mol
+sym-corrected RMSD   0.390           0.384       A
+naive by-name RMSD   0.991           0.988       A
+
+结论 / Conclusion
+-----------------
+两套构象给出几乎相同的打分与 RMSD（差异 0.038 kcal/mol、0.006 A），
+且这 4 个残基距配体 16-30 A、并不在结合口袋内，因此 altLoc 的选择不影响主结论。
+
+The two conformations give essentially identical scores and RMSD (differences
+0.038 kcal/mol and 0.006 A), and the four residues lie 16-30 A away from the
+ligand, outside the binding pocket. The altLoc choice therefore does not affect
+the main conclusion.
